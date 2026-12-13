@@ -3,833 +3,298 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>聚餐參加確認｜雞煲王【一鍋兩吃】</title>
+  <title>聚餐報名統計｜雞煲王【一鍋兩吃】</title>
   <style>
-    :root {
-      --bg: #ffffff;
-      --card: rgba(255, 255, 255, 0.58);
-      --card-2: rgba(255, 255, 255, 0.74);
-      --text: #1c1917;
-      --muted: #44403c;
-      --accent: #d97706;
-      --accent-hover: #b45309;
-      --border: rgba(28, 25, 23, 0.16);
-      --success: #15803d;
-      --danger: #dc2626;
-      --info: #0369a1;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       padding: 24px 16px 48px;
       min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
-      background-color: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background-color: #ffffff;
       background-image: url("./images.jpg");
       background-repeat: repeat;
       background-position: top center;
       background-size: 280px auto;
-      background-attachment: scroll;
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    .container {
-      max-width: 680px;
-      margin: 0 auto;
-    }
-
-    .card {
-      background: var(--card);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 18px;
-      box-shadow: 0 10px 26px rgba(28, 25, 23, 0.1);
-    }
-
-    .badge {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.85);
-      color: #b45309;
-      border: 1px solid rgba(217, 119, 6, 0.35);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-
-    h1 {
-      margin: 0 0 8px;
-      font-size: 25px;
-      letter-spacing: 0.3px;
-    }
-
-    .subtitle {
-      margin: 0 0 18px;
-      color: var(--muted);
-      font-size: 15px;
-    }
-
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 12px;
-    }
-
-    .info-box {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-    }
-
-    .info-label {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .info-value {
-      font-size: 15px;
-      font-weight: 700;
-    }
-
-    .store-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .link-group {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .store-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid rgba(3, 105, 161, 0.3);
-      color: var(--info);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .store-link:hover {
-      background: rgba(255, 255, 255, 0.98);
-    }
-
-    .store-rows {
-      display: grid;
-      gap: 10px;
-    }
-
-    .store-row {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 14px;
-    }
-
-    .store-row strong {
-      color: #b45309;
-      margin-right: 6px;
-    }
-
-    h2 {
-      margin: 0 0 16px;
-      font-size: 19px;
-    }
-
-    .hint-box {
-      background: rgba(255, 255, 255, 0.82);
-      border: 1px dashed rgba(217, 119, 6, 0.45);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 13px;
-      color: #78350f;
-      margin-bottom: 14px;
-    }
-
-    .field {
-      margin-bottom: 16px;
-    }
-
-    label {
-      display: block;
-      font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .req {
-      color: var(--accent);
-    }
-
-    input[type="text"],
-    input[type="number"],
-    textarea {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.88);
-      color: var(--text);
-      font-size: 15px;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    input:focus,
-    textarea:focus {
-      border-color: var(--accent);
-      background: #ffffff;
-    }
-
-    textarea {
-      min-height: 84px;
-      resize: vertical;
-    }
-
-    .status-group {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    .status-option input {
-      display: none;
-    }
-
-    .status-option span {
-      display: block;
-      text-align: center;
-      padding: 11px 8px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.85);
-      cursor: pointer;
-      font-size: 14px;
-      font-weight: 600;
-      transition: all 0.15s;
-    }
-
-    .status-option input:checked + span {
-      border-color: var(--accent);
-      background: rgba(217, 119, 6, 0.22);
-      color: #92400e;
-    }
-
-    .btn-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
-
-    button {
-      border: none;
-      border-radius: 10px;
-      padding: 12px 18px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s, opacity 0.2s;
-    }
-
-    button:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
-      flex: 1;
-      min-width: 180px;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--accent-hover);
-    }
-
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.88);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-secondary:hover:not(:disabled) {
-      background: #ffffff;
-    }
-
-    .summary-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .stats-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .stat-pill {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      text-align: center;
-    }
-
-    .stat-num {
-      font-size: 22px;
-      font-weight: 800;
-      color: #b45309;
-    }
-
-    .stat-text {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .list-item {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .item-main {
-      font-weight: 700;
-    }
-
-    .item-meta {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .item-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .mini-btn {
-      padding: 5px 10px;
-      font-size: 12px;
-      border-radius: 8px;
-      background: #ffffff;
-      color: var(--text);
-      border: 1px solid var(--border);
-      font-weight: 600;
-    }
-
-    .mini-btn:hover {
-      background: #f5f5f4;
-    }
-
-    .mini-btn-cancel {
-      color: var(--danger);
-      border-color: rgba(220, 38, 38, 0.3);
-    }
-
-    .mini-btn-cancel:hover {
-      background: rgba(220, 38, 38, 0.08);
-    }
-
-    .tag {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .tag-yes {
-      background: rgba(21, 128, 61, 0.16);
-      color: #15803d;
-    }
-
-    .tag-no {
-      background: rgba(220, 38, 38, 0.16);
-      color: #dc2626;
-    }
-
-    .tag-maybe {
-      background: rgba(217, 119, 6, 0.2);
-      color: #b45309;
-    }
-
-    .copy-box {
-      margin-top: 14px;
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 13px;
-      white-space: pre-wrap;
       color: #1c1917;
     }
-
-    .msg {
-      margin-top: 10px;
+    .wrap {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .box {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(28, 25, 23, 0.15);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    h1 { margin: 0 0 6px; font-size: 22px; }
+    h2 { margin: 0 0 12px; font-size: 18px; }
+    .meta { color: #44403c; font-size: 14px; line-height: 1.6; }
+    .field { margin-bottom: 12px; }
+    label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 5px; }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d6d3d1;
+      border-radius: 8px;
+      font-size: 15px;
+      background: #fff;
+    }
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
       font-size: 14px;
-      color: var(--success);
-      min-height: 20px;
-      font-weight: 600;
+      font-weight: 700;
+      cursor: pointer;
     }
-
-    .err {
-      color: var(--danger);
+    .btn-main { background: #d97706; color: #fff; width: 100%; }
+    .btn-sub { background: #f5f5f4; color: #1c1917; border: 1px solid #d6d3d1; padding: 6px 10px; font-size: 12px; }
+    .btn-cancel { background: #fee2e2; color: #b91c1c; padding: 6px 10px; font-size: 12px; }
+    .summary {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      background: #fef3c7;
+      border-radius: 8px;
     }
-
-    @media (max-width: 520px) {
-      .status-group,
-      .stats-bar {
-        grid-template-columns: 1fr;
-      }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #e7e5e4;
+      flex-wrap: wrap;
     }
+    .row:last-child { border-bottom: none; }
+    .actions { display: flex; gap: 6px; align-items: center; }
+    .msg { margin-top: 8px; font-size: 14px; font-weight: 600; color: #15803d; }
+    .err { color: #dc2626; }
+    a { color: #0369a1; font-weight: 600; text-decoration: none; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- 活動資訊卡片 -->
-    <div class="card">
-      <div class="badge">聚餐參加確認</div>
-      <h1>雞煲王【一鍋兩吃】聚餐確認</h1>
-      <p class="subtitle">請在 1/4 前確認是否參加，方便學長統計人數。</p>
-
-      <div class="info-grid">
-        <div class="info-box">
-          <div class="info-label">聚餐時間</div>
-          <div class="info-value">1/16（六）19:00</div>
-        </div>
-        <div class="info-box">
-          <div class="info-label">聚餐地點</div>
-          <div class="info-value">雞煲王【一鍋兩吃】</div>
-        </div>
-        <div class="info-box">
-          <div class="info-label">確認截止</div>
-          <div class="info-value">1/4（一）23:59 前</div>
-        </div>
+  <div class="wrap">
+    <div class="box">
+      <h1>雞煲王【一鍋兩吃】聚餐報名</h1>
+      <div class="meta">
+        時間：1/16（六）19:00 ｜ 截止：1/4<br />
+        地點：台中市西屯區青海路二段568號
+        <a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E4%B8%AD%E5%B8%82%E8%A5%BF%E5%B1%AF%E5%8D%80%E9%9D%92%E6%B5%B7%E8%B7%AF%E4%BA%8C%E6%AE%B5568%E8%99%9F" target="_blank" rel="noopener noreferrer">（地圖）</a>
       </div>
     </div>
 
-    <!-- 店面資訊卡片 -->
-    <div class="card">
-      <div class="store-header">
-        <h2 style="margin: 0;">店面資訊與位置</h2>
-        <div class="link-group">
-          <a
-            class="store-link"
-            href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E4%B8%AD%E5%B8%82%E8%A5%BF%E5%B1%AF%E5%8D%80%E9%9D%92%E6%B5%B7%E8%B7%AF%E4%BA%8C%E6%AE%B5568%E8%99%9F"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            開啟地圖導航 →
-          </a>
-          <a
-            class="store-link"
-            href="https://share.google/ch6Vjr8q2glTEuFW7"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            查看分享連結 →
-          </a>
-        </div>
-      </div>
-      <div class="store-rows">
-        <div class="store-row"><strong>店名：</strong><span>雞煲王【一鍋兩吃】台中總店</span></div>
-        <div class="store-row"><strong>地址：</strong><span>台中市西屯區青海路二段568號</span></div>
-        <div class="store-row"><strong>備註：</strong><span>有辣度或忌口需求可寫在備註。</span></div>
-      </div>
-    </div>
-
-    <!-- 參加確認表單 -->
-    <div class="card" id="formCard">
-      <h2>參加確認</h2>
-      <div class="hint-box">
-        要<strong>取消參加或改人數</strong>，填<strong>同一個姓名</strong>再送出，或直接點下方名單旁的「改為取消／修改」就會更新。
-      </div>
-      <form id="rsvpForm">
+    <div class="box">
+      <h2>填寫 / 修改報名</h2>
+      <form id="form">
         <div class="field">
-          <label for="name">姓名 / 稱呼 <span class="req">*</span></label>
-          <input type="text" id="name" name="name" placeholder="例如：阿明 / 小王" required />
+          <label for="name">姓名 / 稱呼</label>
+          <input type="text" id="name" required placeholder="輸入名字（改狀態或取消請填同名字）" />
         </div>
-
         <div class="field">
-          <label>是否參加 <span class="req">*</span></label>
-          <div class="status-group">
-            <label class="status-option">
-              <input type="radio" name="status" value="參加" checked />
-              <span>✅ 參加</span>
-            </label>
-            <label class="status-option">
-              <input type="radio" name="status" value="不克前往" />
-              <span>❌ 不克前往</span>
-            </label>
-            <label class="status-option">
-              <input type="radio" name="status" value="待確認" />
-              <span>⏳ 待確認</span>
-            </label>
-          </div>
+          <label for="status">是否參加</label>
+          <select id="status">
+            <option value="參加">參加</option>
+            <option value="不克前往">不克前往</option>
+            <option value="待確認">待確認</option>
+          </select>
         </div>
-
-        <div class="field" id="headcountField">
-          <label for="headcount">含本人總人數（位）</label>
-          <input type="number" id="headcount" name="headcount" min="1" max="20" value="1" />
+        <div class="field" id="countWrap">
+          <label for="count">人數（含自己）</label>
+          <input type="number" id="count" min="1" max="20" value="1" />
         </div>
-
         <div class="field">
-          <label for="note">備註（例如：會晚到、不吃辣、帶眷屬）</label>
-          <textarea id="note" name="note" placeholder="沒有特別需求可留空"></textarea>
+          <label for="note">備註（選填）</label>
+          <input type="text" id="note" placeholder="例如：不吃辣、晚到" />
         </div>
-
-        <div class="btn-row">
-          <button type="submit" class="btn-primary" id="submitBtn">確認送出</button>
-          <button type="button" class="btn-secondary" id="copySummaryBtn">複製統計給學長</button>
-        </div>
-        <div class="msg" id="formMsg"></div>
+        <button type="submit" class="btn-main" id="submitBtn">送出報名</button>
+        <div class="msg" id="msg"></div>
       </form>
     </div>
 
-    <!-- 名單與人數統計 -->
-    <div class="card">
-      <div class="summary-header">
-        <h2 style="margin: 0;">目前確認名單</h2>
-        <button type="button" class="btn-secondary" id="refreshBtn" style="padding: 8px 12px; font-size: 13px;">
-          重新整理
-        </button>
+    <div class="box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h2 style="margin:0;">目前報名統計</h2>
+        <button type="button" class="btn-sub" id="reloadBtn">重新整理</button>
       </div>
-
-      <div class="stats-bar">
-        <div class="stat-pill">
-          <div class="stat-num" id="totalPeople">-</div>
-          <div class="stat-text">預計參加總人數</div>
-        </div>
-        <div class="stat-pill">
-          <div class="stat-num" id="yesCount">-</div>
-          <div class="stat-text">已回覆參加（人）</div>
-        </div>
-        <div class="stat-pill">
-          <div class="stat-num" id="noMaybeCount">-</div>
-          <div class="stat-text">不克 / 待確認</div>
-        </div>
-      </div>
-
-      <div id="attendeeList">
-        <div class="item-meta">正在讀取名單...</div>
-      </div>
-
-      <div class="info-label" style="margin-top: 14px;">一鍵複製統計文字</div>
-      <div class="copy-box" id="summaryText">讀取中...</div>
+      <div class="summary" id="summary">載入中...</div>
+      <div id="list">載入中...</div>
     </div>
   </div>
 
   <script>
-    const GAS_URL = "https://script.google.com/macros/s/AKfycbyzcU2PCSjg4lyfeynOPWCDcbUqT30M3uFdBZ967rqDP1OMWRCTQYsV4blkzXndSOd9oA/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbwFrygh01LfoHvcBwy7h3DQoM6C03-9qVBDa9COczvKdoHOzaF0ME1u2AslVL6ErGJs6w/exec";
 
-    const form = document.getElementById("rsvpForm");
-    const nameInput = document.getElementById("name");
-    const headcountInput = document.getElementById("headcount");
-    const headcountField = document.getElementById("headcountField");
-    const noteInput = document.getElementById("note");
+    const form = document.getElementById("form");
+    const nameEl = document.getElementById("name");
+    const statusEl = document.getElementById("status");
+    const countEl = document.getElementById("count");
+    const countWrap = document.getElementById("countWrap");
+    const noteEl = document.getElementById("note");
     const submitBtn = document.getElementById("submitBtn");
-    const refreshBtn = document.getElementById("refreshBtn");
-    const formMsg = document.getElementById("formMsg");
-    const attendeeList = document.getElementById("attendeeList");
-    const summaryText = document.getElementById("summaryText");
-    const copySummaryBtn = document.getElementById("copySummaryBtn");
+    const reloadBtn = document.getElementById("reloadBtn");
+    const msgEl = document.getElementById("msg");
+    const summaryEl = document.getElementById("summary");
+    const listEl = document.getElementById("list");
 
-    let currentEntries = [];
+    let rows = [];
 
-    function getSelectedStatus() {
-      return document.querySelector('input[name="status"]:checked').value;
-    }
-
-    function setSelectedStatus(statusValue) {
-      const target = document.querySelector(`input[name="status"][value="${statusValue}"]`);
-      if (target) target.checked = true;
-      syncHeadcountVisibility();
-    }
-
-    function syncHeadcountVisibility() {
-      const status = getSelectedStatus();
-      if (status === "參加") {
-        headcountField.style.display = "block";
-        if (!headcountInput.value || Number(headcountInput.value) < 1) {
-          headcountInput.value = 1;
-        }
+    function toggleCount() {
+      if (statusEl.value === "參加") {
+        countWrap.style.display = "block";
+        if (Number(countEl.value) < 1) countEl.value = 1;
       } else {
-        headcountInput.value = 0;
-        headcountField.style.display = "none";
+        countWrap.style.display = "none";
+        countEl.value = 0;
       }
     }
+    statusEl.addEventListener("change", toggleCount);
+    toggleCount();
 
-    document.querySelectorAll('input[name="status"]').forEach((radio) => {
-      radio.addEventListener("change", syncHeadcountVisibility);
-    });
-
-    function buildSummaryText(entries) {
-      const yesEntries = entries.filter((e) => e.status === "參加");
-      const noEntries = entries.filter((e) => e.status === "不克前往");
-      const maybeEntries = entries.filter((e) => e.status === "待確認");
-      const totalPeople = yesEntries.reduce((sum, e) => sum + Number(e.headcount || 1), 0);
-
-      const formatPerson = (e) => {
-        const peoplePart = e.status === "參加" ? `（${e.headcount}人）` : "";
-        const notePart = e.note ? ` - ${e.note}` : "";
-        return `• ${e.name}${peoplePart}${notePart}`;
-      };
-
-      return [
-        `【雞煲王【一鍋兩吃】參加統計】`,
-        `時間：1/16（六）19:00｜截止：1/4`,
-        `地點：台中市西屯區青海路二段568號`,
-        `預計參加總人數：${totalPeople} 人`,
-        ``,
-        `✅ 參加（${yesEntries.length} 筆 / ${totalPeople} 人）：`,
-        ...(yesEntries.length ? yesEntries.map(formatPerson) : ["（尚無）"]),
-        ``,
-        `⏳ 待確認（${maybeEntries.length} 筆）：`,
-        ...(maybeEntries.length ? maybeEntries.map(formatPerson) : ["（尚無）"]),
-        ``,
-        `❌ 不克前往（${noEntries.length} 筆）：`,
-        ...(noEntries.length ? noEntries.map(formatPerson) : ["（尚無）"])
-      ].join("\n");
+    function nowText() {
+      return new Date().toLocaleString("zh-TW", {
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
+    function render(data) {
+      rows = Array.isArray(data) ? data : [];
+      const yes = rows.filter((r) => r.status === "參加");
+      const total = yes.reduce((sum, r) => sum + Number(r.count || 1), 0);
+      const noCount = rows.filter((r) => r.status === "不克前往").length;
+      const maybeCount = rows.filter((r) => r.status === "待確認").length;
 
-    function render(entries) {
-      currentEntries = entries || [];
-      const yesEntries = currentEntries.filter((e) => e.status === "參加");
-      const noMaybeCount = currentEntries.filter((e) => e.status !== "參加").length;
-      const totalPeople = yesEntries.reduce((sum, e) => sum + Number(e.headcount || 1), 0);
+      summaryEl.textContent = `參加總人數：${total} 人（參加 ${yes.length} 筆｜待確認 ${maybeCount} 筆｜不克前往 ${noCount} 筆）`;
 
-      document.getElementById("totalPeople").textContent = totalPeople;
-      document.getElementById("yesCount").textContent = yesEntries.length;
-      document.getElementById("noMaybeCount").textContent = noMaybeCount;
-
-      if (!currentEntries.length) {
-        attendeeList.innerHTML = `<div class="item-meta">目前還沒有確認紀錄。</div>`;
-      } else {
-        attendeeList.innerHTML = currentEntries
-          .map((e, idx) => {
-            const tagClass =
-              e.status === "參加" ? "tag-yes" : e.status === "不克前往" ? "tag-no" : "tag-maybe";
-            const peopleLabel = e.status === "參加" ? ` · ${e.headcount} 人` : "";
-            const noteLabel = e.note ? ` · 備註：${e.note}` : "";
-            const cancelBtnHtml =
-              e.status !== "不克前往"
-                ? `<button type="button" class="mini-btn mini-btn-cancel" data-action="cancel" data-idx="${idx}">改為取消</button>`
-                : "";
-            return `
-              <div class="list-item">
-                <div>
-                  <div class="item-main">${escapeHtml(e.name)}${escapeHtml(peopleLabel)}</div>
-                  <div class="item-meta">更新時間：${escapeHtml(e.updatedAt)}${escapeHtml(noteLabel)}</div>
-                </div>
-                <div class="item-actions">
-                  <span class="tag ${tagClass}">${escapeHtml(e.status)}</span>
-                  <button type="button" class="mini-btn" data-action="edit" data-idx="${idx}">修改</button>
-                  ${cancelBtnHtml}
-                </div>
-              </div>
-            `;
-          })
-          .join("");
-      }
-
-      summaryText.textContent = buildSummaryText(currentEntries);
-    }
-
-    async function fetchSheetRows() {
-      if (!GAS_URL) {
-        attendeeList.innerHTML = `<div class="item-meta err">尚未設定 GAS_URL。</div>`;
-        summaryText.textContent = "尚未連接 Google Sheets";
+      if (!rows.length) {
+        listEl.innerHTML = `<div class="meta">目前還沒有報名紀錄。</div>`;
         return;
       }
 
-      refreshBtn.disabled = true;
+      listEl.innerHTML = rows
+        .map((r, i) => {
+          const info = r.status === "參加" ? `${r.status}（${r.count}人）` : r.status;
+          const note = r.note ? ` · ${r.note}` : "";
+          const cancelBtn =
+            r.status !== "不克前往"
+              ? `<button type="button" class="btn-cancel" data-act="cancel" data-i="${i}">取消</button>`
+              : "";
+          return `
+            <div class="row">
+              <div>
+                <strong>${r.name}</strong> — ${info}${note}
+                <div class="meta">${r.time || ""}</div>
+              </div>
+              <div class="actions">
+                <button type="button" class="btn-sub" data-act="edit" data-i="${i}">修改</button>
+                ${cancelBtn}
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    async function loadList() {
+      if (!API_URL) {
+        summaryEl.textContent = "請先在程式碼填入 API_URL";
+        listEl.innerHTML = "";
+        return;
+      }
       try {
-        const res = await fetch(`${GAS_URL}?t=${Date.now()}`);
-        const rows = await res.json();
-        render(Array.isArray(rows) ? rows : []);
+        const res = await fetch(`${API_URL}?t=${Date.now()}`);
+        const data = await res.json();
+        render(data);
       } catch {
-        attendeeList.innerHTML = `<div class="item-meta err">讀取名單失敗，請確認 Apps Script 權限為「所有人」。</div>`;
-      } finally {
-        refreshBtn.disabled = false;
+        summaryEl.textContent = "讀取失敗，請確認 Apps Script 權限為「所有人」";
       }
     }
 
-    async function postSheetRecord(record) {
-      if (!GAS_URL) {
-        throw new Error("尚未設定 GAS_URL");
-      }
-
-      const res = await fetch(GAS_URL, {
+    async function sendRow(payload) {
+      const res = await fetch(API_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(record)
+        body: JSON.stringify(payload)
       });
-
-      const result = await res.json();
-      if (!result.ok) {
-        throw new Error(result.error || "寫入失敗");
-      }
-      if (Array.isArray(result.rows)) {
-        render(result.rows);
-      } else {
-        await fetchSheetRows();
-      }
+      const out = await res.json();
+      if (!out.ok) throw new Error(out.error || "更新失敗");
+      render(out.list);
     }
 
-    attendeeList.addEventListener("click", async (e) => {
-      const btn = e.target.closest("button[data-action]");
-      if (!btn) return;
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      msgEl.className = "msg";
+      const name = nameEl.value.trim();
+      if (!name) return;
 
-      const idx = Number(btn.dataset.idx);
-      const item = currentEntries[idx];
+      const status = statusEl.value;
+      const count = status === "參加" ? Math.max(1, Number(countEl.value || 1)) : 0;
+      const note = noteEl.value.trim();
+
+      submitBtn.disabled = true;
+      msgEl.textContent = "更新中...";
+      try {
+        await sendRow({ name, status, count, note, time: nowText() });
+        msgEl.textContent = `已更新「${name}」：${status}`;
+        nameEl.value = "";
+        noteEl.value = "";
+        countEl.value = 1;
+        statusEl.value = "參加";
+        toggleCount();
+      } catch (err) {
+        msgEl.className = "msg err";
+        msgEl.textContent = err.message;
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    listEl.addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-act]");
+      if (!btn) return;
+      const item = rows[Number(btn.dataset.i)];
       if (!item) return;
 
-      if (btn.dataset.action === "edit") {
-        nameInput.value = item.name;
-        setSelectedStatus(item.status);
-        headcountInput.value = item.status === "參加" ? Math.max(1, Number(item.headcount || 1)) : 0;
-        noteInput.value = item.note || "";
-        document.getElementById("formCard").scrollIntoView({ behavior: "smooth" });
-        formMsg.className = "msg";
-        formMsg.textContent = `已帶入「${item.name}」的資料，修改後按「確認送出」即可。`;
-      } else if (btn.dataset.action === "cancel") {
-        if (!confirm(`確定要將「${item.name}」改為不克前往嗎？`)) return;
+      if (btn.dataset.act === "edit") {
+        nameEl.value = item.name;
+        statusEl.value = item.status;
+        countEl.value = item.status === "參加" ? Math.max(1, Number(item.count || 1)) : 0;
+        noteEl.value = item.note || "";
+        toggleCount();
+        msgEl.className = "msg";
+        msgEl.textContent = `已帶入「${item.name}」，改完按「送出報名」。`;
+      } else if (btn.dataset.act === "cancel") {
         btn.disabled = true;
-        formMsg.className = "msg";
-        formMsg.textContent = `正在更新「${item.name}」狀態...`;
-
+        msgEl.className = "msg";
+        msgEl.textContent = `正在取消「${item.name}」...`;
         try {
-          const nowStr = new Date().toLocaleString("zh-TW", {
-            month: "2-digit",
-            day: "2-digit",
-            hour: "2-digit",
-            minute: "2-digit"
-          });
-          await postSheetRecord({
+          await sendRow({
             name: item.name,
             status: "不克前往",
-            headcount: 0,
-            note: item.note || "已取消",
-            updatedAt: nowStr
+            count: 0,
+            note: item.note || "",
+            time: nowText()
           });
-          formMsg.textContent = `已將「${item.name}」更新為不克前往。`;
+          msgEl.textContent = `已將「${item.name}」改為不克前往`;
         } catch (err) {
-          formMsg.className = "msg err";
-          formMsg.textContent = `更新失敗：${err.message}`;
+          msgEl.className = "msg err";
+          msgEl.textContent = err.message;
         } finally {
           btn.disabled = false;
         }
       }
     });
 
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      formMsg.className = "msg";
-
-      const name = nameInput.value.trim();
-      const status = getSelectedStatus();
-      const headcount = status === "參加" ? Math.max(1, Number(headcountInput.value || 1)) : 0;
-      const note = noteInput.value.trim();
-
-      if (!name) {
-        formMsg.textContent = "請先輸入姓名或稱呼。";
-        formMsg.classList.add("err");
-        return;
-      }
-
-      const nowStr = new Date().toLocaleString("zh-TW", {
-        month: "2-digit",
-        day: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit"
-      });
-
-      submitBtn.disabled = true;
-      formMsg.textContent = "正在更新名單...";
-
-      try {
-        await postSheetRecord({
-          name,
-          status,
-          headcount,
-          note,
-          updatedAt: nowStr
-        });
-        formMsg.textContent = `已記錄「${name}（${status}）」。`;
-        nameInput.value = "";
-        noteInput.value = "";
-        headcountInput.value = 1;
-        setSelectedStatus("參加");
-      } catch (err) {
-        formMsg.className = "msg err";
-        formMsg.textContent = `送出失敗：${err.message}`;
-      } finally {
-        submitBtn.disabled = false;
-      }
-    });
-
-    refreshBtn.addEventListener("click", fetchSheetRows);
-
-    copySummaryBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(summaryText.textContent);
-        formMsg.className = "msg";
-        formMsg.textContent = "已複製統計文字。";
-      } catch {
-        formMsg.className = "msg err";
-        formMsg.textContent = "無法自動複製，請手動選取下方文字複製。";
-      }
-    });
-
-    syncHeadcountVisibility();
-    fetchSheetRows();
+    reloadBtn.addEventListener("click", loadList);
+    loadList();
   </script>
 </body>
 </html>

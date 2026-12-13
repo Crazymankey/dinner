@@ -33,7 +33,7 @@
       background-repeat: no-repeat;
       background-position: center center;
       background-size: contain;
-      background-attachment: fixed;
+      background-attachment: scroll;
       color: var(--text);
       line-height: 1.6;
     }
@@ -370,10 +370,6 @@
     }
 
     @media (max-width: 520px) {
-      body {
-        background-attachment: scroll;
-      }
-
       .status-group,
       .stats-bar {
         grid-template-columns: 1fr;
@@ -513,7 +509,7 @@
 
   <script>
     const WEBHOOK_URL = "";
-    const STORAGE_KEY = "chicken_pot_rsvp_2027_0116_v6";
+    const STORAGE_KEY = "chicken_pot_rsvp_2027_0116_v7";
     const form = document.getElementById("rsvpForm");
     const nameInput = document.getElementById("name");
     const headcountInput = document.getElementById("headcount");

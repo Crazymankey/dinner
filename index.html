@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>聚餐線上報名｜雞煲王【一鍋兩吃】</title>
+  <title>聚餐參加確認｜雞煲王【一鍋兩吃】</title>
   <style>
     :root {
       --bg: #ffffff;
@@ -185,7 +185,6 @@
 
     input[type="text"],
     input[type="number"],
-    select,
     textarea {
       width: 100%;
       padding: 12px 14px;
@@ -199,7 +198,6 @@
     }
 
     input:focus,
-    select:focus,
     textarea:focus {
       border-color: var(--accent);
       background: #ffffff;
@@ -429,9 +427,9 @@
   <div class="container">
     <!-- 活動資訊卡片 -->
     <div class="card">
-      <div class="badge">聚餐報名調查</div>
-      <h1>雞煲王【一鍋兩吃】聚餐報名</h1>
-      <p class="subtitle">請大家在 1/4 前填寫出席狀況，方便學長統整人數與訂位。</p>
+      <div class="badge">聚餐參加確認</div>
+      <h1>雞煲王【一鍋兩吃】聚餐確認</h1>
+      <p class="subtitle">請在 1/4 前確認是否參加，方便學長統計人數。</p>
 
       <div class="info-grid">
         <div class="info-box">
@@ -443,7 +441,7 @@
           <div class="info-value">雞煲王【一鍋兩吃】</div>
         </div>
         <div class="info-box">
-          <div class="info-label">報名截止</div>
+          <div class="info-label">確認截止</div>
           <div class="info-value">1/4（一）23:59 前</div>
         </div>
       </div>
@@ -475,15 +473,15 @@
       <div class="store-rows">
         <div class="store-row"><strong>店名：</strong><span>雞煲王【一鍋兩吃】台中總店</span></div>
         <div class="store-row"><strong>地址：</strong><span>台中市西屯區青海路二段568號</span></div>
-        <div class="store-row"><strong>特色/備註：</strong><span>先吃乾鍋雞煲、再加湯變火鍋的一鍋兩吃形式，有辣度或忌口需求請在備註填寫。</span></div>
+        <div class="store-row"><strong>備註：</strong><span>有辣度或忌口需求可寫在備註。</span></div>
       </div>
     </div>
 
-    <!-- 報名表單 -->
+    <!-- 參加確認表單 -->
     <div class="card" id="formCard">
-      <h2>填寫 / 修改報名資訊</h2>
+      <h2>參加確認</h2>
       <div class="hint-box">
-        若要<strong>更改人數或取消</strong>，輸入<strong>原本的姓名</strong>重新送出即可覆蓋更新；也可以直接點下方名單旁的「修改 / 取消」。
+        要<strong>取消參加或改人數</strong>，填<strong>同一個姓名</strong>再送出，或直接點下方名單旁的「改為取消／修改」就會更新。
       </div>
       <form id="rsvpForm">
         <div class="field">
@@ -492,7 +490,7 @@
         </div>
 
         <div class="field">
-          <label>出席狀況 <span class="req">*</span></label>
+          <label>是否參加 <span class="req">*</span></label>
           <div class="status-group">
             <label class="status-option">
               <input type="radio" name="status" value="參加" checked />
@@ -515,24 +513,24 @@
         </div>
 
         <div class="field">
-          <label for="note">備註（例如：會晚到、不吃辣、帶眷屬、臨時取消原因）</label>
+          <label for="note">備註（例如：會晚到、不吃辣、帶眷屬）</label>
           <textarea id="note" name="note" placeholder="沒有特別需求可留空"></textarea>
         </div>
 
         <div class="btn-row">
-          <button type="submit" class="btn-primary" id="submitBtn">送出 / 更新報名</button>
+          <button type="submit" class="btn-primary" id="submitBtn">確認送出</button>
           <button type="button" class="btn-secondary" id="copySummaryBtn">複製統計給學長</button>
         </div>
         <div class="msg" id="formMsg"></div>
       </form>
     </div>
 
-    <!-- 即時統計區 -->
+    <!-- 名單與人數統計 -->
     <div class="card">
       <div class="summary-header">
-        <h2 style="margin: 0;">目前雲端統計結果</h2>
+        <h2 style="margin: 0;">目前確認名單</h2>
         <button type="button" class="btn-secondary" id="refreshBtn" style="padding: 8px 12px; font-size: 13px;">
-          重新整理名單
+          重新整理
         </button>
       </div>
 
@@ -543,7 +541,7 @@
         </div>
         <div class="stat-pill">
           <div class="stat-num" id="yesCount">-</div>
-          <div class="stat-text">已回覆參加（組數）</div>
+          <div class="stat-text">確認參加（組數）</div>
         </div>
         <div class="stat-pill">
           <div class="stat-num" id="noMaybeCount">-</div>
@@ -552,10 +550,10 @@
       </div>
 
       <div id="attendeeList">
-        <div class="item-meta">正在讀取最新名單...</div>
+        <div class="item-meta">正在讀取名單...</div>
       </div>
 
-      <div class="info-label" style="margin-top: 14px;">一鍵複製文字預覽（方便貼給學長）</div>
+      <div class="info-label" style="margin-top: 14px;">一鍵複製統計文字</div>
       <div class="copy-box" id="summaryText">讀取中...</div>
     </div>
   </div>
@@ -617,10 +615,10 @@
       };
 
       return [
-        `【雞煲王【一鍋兩吃】聚餐統計】`,
+        `【雞煲王【一鍋兩吃】參加統計】`,
         `時間：1/16（六）19:00｜截止：1/4`,
         `地點：台中市西屯區青海路二段568號`,
-        `目前預計參加總人數：${totalPeople} 人`,
+        `預計參加總人數：${totalPeople} 人`,
         ``,
         `✅ 參加（${yesEntries.length} 筆 / ${totalPeople} 人）：`,
         ...(yesEntries.length ? yesEntries.map(formatPerson) : ["（尚無）"]),
@@ -652,7 +650,7 @@
       document.getElementById("noMaybeCount").textContent = noMaybeCount;
 
       if (!currentEntries.length) {
-        attendeeList.innerHTML = `<div class="item-meta">目前還沒有報名紀錄，填寫上方表單後就會同步顯示在這裡。</div>`;
+        attendeeList.innerHTML = `<div class="item-meta">目前還沒有確認紀錄。</div>`;
       } else {
         attendeeList.innerHTML = currentEntries
           .map((e, idx) => {
@@ -686,7 +684,7 @@
 
     async function fetchSheetRows() {
       if (!GAS_URL) {
-        attendeeList.innerHTML = `<div class="item-meta err">尚未設定 GAS_URL（請填入 Google Apps Script 部署網址）。</div>`;
+        attendeeList.innerHTML = `<div class="item-meta err">尚未設定 GAS_URL。</div>`;
         summaryText.textContent = "尚未連接 Google Sheets";
         return;
       }
@@ -697,7 +695,7 @@
         const rows = await res.json();
         render(Array.isArray(rows) ? rows : []);
       } catch {
-        attendeeList.innerHTML = `<div class="item-meta err">讀取名單失敗，請確認 Apps Script 部署權限為「所有人」。</div>`;
+        attendeeList.innerHTML = `<div class="item-meta err">讀取名單失敗，請確認 Apps Script 權限為「所有人」。</div>`;
       } finally {
         refreshBtn.disabled = false;
       }
@@ -740,12 +738,12 @@
         noteInput.value = item.note || "";
         document.getElementById("formCard").scrollIntoView({ behavior: "smooth" });
         formMsg.className = "msg";
-        formMsg.textContent = `已帶入「${item.name}」的資料，修改後按「送出 / 更新報名」即可。`;
+        formMsg.textContent = `已帶入「${item.name}」的資料，修改後按「確認送出」即可。`;
       } else if (btn.dataset.action === "cancel") {
-        if (!confirm(`確定要將「${item.name}」改為不克前往（取消參加）嗎？`)) return;
+        if (!confirm(`確定要將「${item.name}」改為不克前往嗎？`)) return;
         btn.disabled = true;
         formMsg.className = "msg";
-        formMsg.textContent = `正在更新「${item.name}」為不克前往...`;
+        formMsg.textContent = `正在更新「${item.name}」狀態...`;
 
         try {
           const nowStr = new Date().toLocaleString("zh-TW", {
@@ -761,7 +759,7 @@
             note: item.note || "已取消",
             updatedAt: nowStr
           });
-          formMsg.textContent = `已將「${item.name}」更新為不克前往！`;
+          formMsg.textContent = `已將「${item.name}」更新為不克前往。`;
         } catch (err) {
           formMsg.className = "msg err";
           formMsg.textContent = `更新失敗：${err.message}`;
@@ -794,7 +792,7 @@
       });
 
       submitBtn.disabled = true;
-      formMsg.textContent = "正在同步更新到雲端名單...";
+      formMsg.textContent = "正在更新名單...";
 
       try {
         await postSheetRecord({
@@ -804,7 +802,7 @@
           note,
           updatedAt: nowStr
         });
-        formMsg.textContent = `已成功更新「${name}（${status}）」到雲端名單！`;
+        formMsg.textContent = `已記錄「${name}（${status}）」。`;
         nameInput.value = "";
         noteInput.value = "";
         headcountInput.value = 1;
@@ -823,10 +821,10 @@
       try {
         await navigator.clipboard.writeText(summaryText.textContent);
         formMsg.className = "msg";
-        formMsg.textContent = "已複製統計文字，可直接貼給學長！";
+        formMsg.textContent = "已複製統計文字。";
       } catch {
         formMsg.className = "msg err";
-        formMsg.textContent = "無法自動複製，請手動選取下方統計文字複製。";
+        formMsg.textContent = "無法自動複製，請手動選取下方文字複製。";
       }
     });
 

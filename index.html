@@ -8,7 +8,7 @@
     :root {
       --bg: #ffffff;
       --card: rgba(255, 255, 255, 0.58);
-      --card-2: rgba(255, 255, 255, 0.72);
+      --card-2: rgba(255, 255, 255, 0.74);
       --text: #1c1917;
       --muted: #44403c;
       --accent: #d97706;
@@ -29,7 +29,6 @@
       min-height: 100vh;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
       background-color: var(--bg);
-      /* 若圖片在根目錄，請改為 ../images.jpg */
       background-image: url("./images.jpg");
       background-repeat: repeat;
       background-position: top center;
@@ -159,6 +158,16 @@
       font-size: 19px;
     }
 
+    .hint-box {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px dashed rgba(217, 119, 6, 0.45);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #78350f;
+      margin-bottom: 14px;
+    }
+
     .field {
       margin-bottom: 16px;
     }
@@ -247,6 +256,11 @@
       transition: background 0.2s, opacity 0.2s;
     }
 
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
     .btn-primary {
       background: var(--accent);
       color: #ffffff;
@@ -254,7 +268,7 @@
       min-width: 180px;
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       background: var(--accent-hover);
     }
 
@@ -264,7 +278,7 @@
       border: 1px solid var(--border);
     }
 
-    .btn-secondary:hover {
+    .btn-secondary:hover:not(:disabled) {
       background: #ffffff;
     }
 
@@ -311,18 +325,49 @@
       margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
     .item-main {
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .item-meta {
       font-size: 13px;
       color: var(--muted);
       margin-top: 2px;
+    }
+
+    .item-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+
+    .mini-btn:hover {
+      background: #f5f5f4;
+    }
+
+    .mini-btn-cancel {
+      color: var(--danger);
+      border-color: rgba(220, 38, 38, 0.3);
+    }
+
+    .mini-btn-cancel:hover {
+      background: rgba(220, 38, 38, 0.08);
     }
 
     .tag {
@@ -435,8 +480,11 @@
     </div>
 
     <!-- 報名表單 -->
-    <div class="card">
-      <h2>填寫報名資訊</h2>
+    <div class="card" id="formCard">
+      <h2>填寫 / 修改報名資訊</h2>
+      <div class="hint-box">
+        若要<strong>更改人數或取消</strong>，輸入<strong>原本的姓名</strong>重新送出即可覆蓋更新；也可以直接點下方名單旁的「修改 / 取消」。
+      </div>
       <form id="rsvpForm">
         <div class="field">
           <label for="name">姓名 / 稱呼 <span class="req">*</span></label>
@@ -467,12 +515,12 @@
         </div>
 
         <div class="field">
-          <label for="note">備註（例如：會晚到、不吃辣、帶眷屬）</label>
+          <label for="note">備註（例如：會晚到、不吃辣、帶眷屬、臨時取消原因）</label>
           <textarea id="note" name="note" placeholder="沒有特別需求可留空"></textarea>
         </div>
 
         <div class="btn-row">
-          <button type="submit" class="btn-primary">送出報名</button>
+          <button type="submit" class="btn-primary" id="submitBtn">送出 / 更新報名</button>
           <button type="button" class="btn-secondary" id="copySummaryBtn">複製統計給學長</button>
         </div>
         <div class="msg" id="formMsg"></div>
@@ -482,50 +530,61 @@
     <!-- 即時統計區 -->
     <div class="card">
       <div class="summary-header">
-        <h2 style="margin: 0;">目前統計結果</h2>
-        <button type="button" class="btn-secondary" id="clearAllBtn" style="padding: 8px 12px; font-size: 13px;">
-          清空本機紀錄
+        <h2 style="margin: 0;">目前雲端統計結果</h2>
+        <button type="button" class="btn-secondary" id="refreshBtn" style="padding: 8px 12px; font-size: 13px;">
+          重新整理名單
         </button>
       </div>
 
       <div class="stats-bar">
         <div class="stat-pill">
-          <div class="stat-num" id="totalPeople">0</div>
+          <div class="stat-num" id="totalPeople">-</div>
           <div class="stat-text">預計參加總人數</div>
         </div>
         <div class="stat-pill">
-          <div class="stat-num" id="yesCount">0</div>
+          <div class="stat-num" id="yesCount">-</div>
           <div class="stat-text">已回覆參加（組數）</div>
         </div>
         <div class="stat-pill">
-          <div class="stat-num" id="noMaybeCount">0</div>
+          <div class="stat-num" id="noMaybeCount">-</div>
           <div class="stat-text">不克 / 待確認</div>
         </div>
       </div>
 
-      <div id="attendeeList"></div>
+      <div id="attendeeList">
+        <div class="item-meta">正在讀取最新名單...</div>
+      </div>
 
       <div class="info-label" style="margin-top: 14px;">一鍵複製文字預覽（方便貼給學長）</div>
-      <div class="copy-box" id="summaryText"></div>
+      <div class="copy-box" id="summaryText">讀取中...</div>
     </div>
   </div>
 
   <script>
-    const WEBHOOK_URL = "";
-    const STORAGE_KEY = "chicken_pot_rsvp_2027_0116_v8";
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbyzcU2PCSjg4lyfeynOPWCDcbUqT30M3uFdBZ967rqDP1OMWRCTQYsV4blkzXndSOd9oA/exec";
+
     const form = document.getElementById("rsvpForm");
     const nameInput = document.getElementById("name");
     const headcountInput = document.getElementById("headcount");
     const headcountField = document.getElementById("headcountField");
     const noteInput = document.getElementById("note");
+    const submitBtn = document.getElementById("submitBtn");
+    const refreshBtn = document.getElementById("refreshBtn");
     const formMsg = document.getElementById("formMsg");
     const attendeeList = document.getElementById("attendeeList");
     const summaryText = document.getElementById("summaryText");
     const copySummaryBtn = document.getElementById("copySummaryBtn");
-    const clearAllBtn = document.getElementById("clearAllBtn");
+
+    let currentEntries = [];
 
     function getSelectedStatus() {
       return document.querySelector('input[name="status"]:checked').value;
+    }
+
+    function setSelectedStatus(statusValue) {
+      const target = document.querySelector(`input[name="status"][value="${statusValue}"]`);
+      if (target) target.checked = true;
+      syncHeadcountVisibility();
     }
 
     function syncHeadcountVisibility() {
@@ -544,18 +603,6 @@
     document.querySelectorAll('input[name="status"]').forEach((radio) => {
       radio.addEventListener("change", syncHeadcountVisibility);
     });
-
-    function loadEntries() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-      } catch {
-        return [];
-      }
-    }
-
-    function saveEntries(entries) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
-    }
 
     function buildSummaryText(entries) {
       const yesEntries = entries.filter((e) => e.status === "參加");
@@ -594,49 +641,135 @@
         .replace(/"/g, "&quot;");
     }
 
-    function render() {
-      const entries = loadEntries();
-      const yesEntries = entries.filter((e) => e.status === "參加");
-      const noMaybeCount = entries.filter((e) => e.status !== "參加").length;
+    function render(entries) {
+      currentEntries = entries || [];
+      const yesEntries = currentEntries.filter((e) => e.status === "參加");
+      const noMaybeCount = currentEntries.filter((e) => e.status !== "參加").length;
       const totalPeople = yesEntries.reduce((sum, e) => sum + Number(e.headcount || 1), 0);
 
       document.getElementById("totalPeople").textContent = totalPeople;
       document.getElementById("yesCount").textContent = yesEntries.length;
       document.getElementById("noMaybeCount").textContent = noMaybeCount;
 
-      if (!entries.length) {
-        attendeeList.innerHTML = `<div class="item-meta">目前還沒有報名紀錄，填寫上方表單後就會顯示在這裡。</div>`;
+      if (!currentEntries.length) {
+        attendeeList.innerHTML = `<div class="item-meta">目前還沒有報名紀錄，填寫上方表單後就會同步顯示在這裡。</div>`;
       } else {
-        attendeeList.innerHTML = entries
-          .map((e) => {
+        attendeeList.innerHTML = currentEntries
+          .map((e, idx) => {
             const tagClass =
               e.status === "參加" ? "tag-yes" : e.status === "不克前往" ? "tag-no" : "tag-maybe";
             const peopleLabel = e.status === "參加" ? ` · ${e.headcount} 人` : "";
             const noteLabel = e.note ? ` · 備註：${e.note}` : "";
+            const cancelBtnHtml =
+              e.status !== "不克前往"
+                ? `<button type="button" class="mini-btn mini-btn-cancel" data-action="cancel" data-idx="${idx}">改為取消</button>`
+                : "";
             return `
               <div class="list-item">
                 <div>
                   <div class="item-main">${escapeHtml(e.name)}${escapeHtml(peopleLabel)}</div>
-                  <div class="item-meta">填寫時間：${escapeHtml(e.updatedAt)}${escapeHtml(noteLabel)}</div>
+                  <div class="item-meta">更新時間：${escapeHtml(e.updatedAt)}${escapeHtml(noteLabel)}</div>
                 </div>
-                <span class="tag ${tagClass}">${escapeHtml(e.status)}</span>
+                <div class="item-actions">
+                  <span class="tag ${tagClass}">${escapeHtml(e.status)}</span>
+                  <button type="button" class="mini-btn" data-action="edit" data-idx="${idx}">修改</button>
+                  ${cancelBtnHtml}
+                </div>
               </div>
             `;
           })
           .join("");
       }
 
-      summaryText.textContent = buildSummaryText(entries);
+      summaryText.textContent = buildSummaryText(currentEntries);
     }
 
-    async function sendWebhook(payload) {
-      if (!WEBHOOK_URL) return;
-      await fetch(WEBHOOK_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
+    async function fetchSheetRows() {
+      if (!GAS_URL) {
+        attendeeList.innerHTML = `<div class="item-meta err">尚未設定 GAS_URL（請填入 Google Apps Script 部署網址）。</div>`;
+        summaryText.textContent = "尚未連接 Google Sheets";
+        return;
+      }
+
+      refreshBtn.disabled = true;
+      try {
+        const res = await fetch(`${GAS_URL}?t=${Date.now()}`);
+        const rows = await res.json();
+        render(Array.isArray(rows) ? rows : []);
+      } catch {
+        attendeeList.innerHTML = `<div class="item-meta err">讀取名單失敗，請確認 Apps Script 部署權限為「所有人」。</div>`;
+      } finally {
+        refreshBtn.disabled = false;
+      }
     }
+
+    async function postSheetRecord(record) {
+      if (!GAS_URL) {
+        throw new Error("尚未設定 GAS_URL");
+      }
+
+      const res = await fetch(GAS_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(record)
+      });
+
+      const result = await res.json();
+      if (!result.ok) {
+        throw new Error(result.error || "寫入失敗");
+      }
+      if (Array.isArray(result.rows)) {
+        render(result.rows);
+      } else {
+        await fetchSheetRows();
+      }
+    }
+
+    attendeeList.addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+
+      const idx = Number(btn.dataset.idx);
+      const item = currentEntries[idx];
+      if (!item) return;
+
+      if (btn.dataset.action === "edit") {
+        nameInput.value = item.name;
+        setSelectedStatus(item.status);
+        headcountInput.value = item.status === "參加" ? Math.max(1, Number(item.headcount || 1)) : 0;
+        noteInput.value = item.note || "";
+        document.getElementById("formCard").scrollIntoView({ behavior: "smooth" });
+        formMsg.className = "msg";
+        formMsg.textContent = `已帶入「${item.name}」的資料，修改後按「送出 / 更新報名」即可。`;
+      } else if (btn.dataset.action === "cancel") {
+        if (!confirm(`確定要將「${item.name}」改為不克前往（取消參加）嗎？`)) return;
+        btn.disabled = true;
+        formMsg.className = "msg";
+        formMsg.textContent = `正在更新「${item.name}」為不克前往...`;
+
+        try {
+          const nowStr = new Date().toLocaleString("zh-TW", {
+            month: "2-digit",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit"
+          });
+          await postSheetRecord({
+            name: item.name,
+            status: "不克前往",
+            headcount: 0,
+            note: item.note || "已取消",
+            updatedAt: nowStr
+          });
+          formMsg.textContent = `已將「${item.name}」更新為不克前往！`;
+        } catch (err) {
+          formMsg.className = "msg err";
+          formMsg.textContent = `更新失敗：${err.message}`;
+        } finally {
+          btn.disabled = false;
+        }
+      }
+    });
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -660,39 +793,31 @@
         minute: "2-digit"
       });
 
-      const entries = loadEntries();
-      const record = { name, status, headcount, note, updatedAt: nowStr };
-
-      const existingIndex = entries.findIndex((item) => item.name === name);
-      if (existingIndex >= 0) {
-        entries[existingIndex] = record;
-      } else {
-        entries.push(record);
-      }
-
-      saveEntries(entries);
-      render();
+      submitBtn.disabled = true;
+      formMsg.textContent = "正在同步更新到雲端名單...";
 
       try {
-        await sendWebhook({
-          event: "dinner_rsvp",
-          dinnerDate: "2027-01-16 19:00",
-          venue: "雞煲王【一鍋兩吃】",
-          address: "台中市西屯區青海路二段568號",
-          storeLink: "https://share.google/ch6Vjr8q2glTEuFW7",
-          deadline: "2027-01-04",
-          ...record
+        await postSheetRecord({
+          name,
+          status,
+          headcount,
+          note,
+          updatedAt: nowStr
         });
-        formMsg.textContent = `已記錄 ${name}（${status}）的報名資料！`;
-      } catch {
-        formMsg.textContent = `已存至本機，但背景傳送失敗，可直接按「複製統計給學長」。`;
+        formMsg.textContent = `已成功更新「${name}（${status}）」到雲端名單！`;
+        nameInput.value = "";
+        noteInput.value = "";
+        headcountInput.value = 1;
+        setSelectedStatus("參加");
+      } catch (err) {
+        formMsg.className = "msg err";
+        formMsg.textContent = `送出失敗：${err.message}`;
+      } finally {
+        submitBtn.disabled = false;
       }
-
-      nameInput.value = "";
-      noteInput.value = "";
-      headcountInput.value = 1;
-      syncHeadcountVisibility();
     });
+
+    refreshBtn.addEventListener("click", fetchSheetRows);
 
     copySummaryBtn.addEventListener("click", async () => {
       try {
@@ -705,16 +830,8 @@
       }
     });
 
-    clearAllBtn.addEventListener("click", () => {
-      if (!confirm("確定要清空目前這台裝置上的報名統計紀錄嗎？")) return;
-      localStorage.removeItem(STORAGE_KEY);
-      render();
-      formMsg.className = "msg";
-      formMsg.textContent = "已清空本機統計紀錄。";
-    });
-
     syncHeadcountVisibility();
-    render();
+    fetchSheetRows();
   </script>
 </body>
 </html>

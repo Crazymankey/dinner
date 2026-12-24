@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>應援助理使用說明</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #1c1f24;
+      --muted: #4b5563;
+      --primary: #0f4c81;
+      --primary-soft: #e8f1fa;
+      --accent: #0b875b;
+      --border: #d8dee6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 20px;
+      line-height: 1.75;
+      padding: 20px 16px 56px;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 28px 22px;
+      border-radius: 18px;
+      margin-bottom: 20px;
+    }
+    header .tag {
+      font-size: 16px;
+      opacity: 0.9;
+      margin-bottom: 6px;
+    }
+    header h1 {
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 800;
+    }
+    header p {
+      margin-top: 10px;
+      font-size: 20px;
+      opacity: 0.95;
+    }
+    .card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 20px;
+      margin-bottom: 18px;
+    }
+    .step-num {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 18px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-size: 25px;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+    ol, ul {
+      padding-left: 26px;
+    }
+    li {
+      margin-bottom: 10px;
+    }
+    .tip {
+      margin-top: 12px;
+      background: #eefaf4;
+      border-left: 6px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 10px;
+      color: #14532d;
+      font-size: 19px;
+    }
+    .faq-q {
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 14px;
+      margin-bottom: 4px;
+    }
+    .faq-q:first-child { margin-top: 0; }
+    .faq-a {
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .help-box {
+      background: #fff8eb;
+      border: 2px solid #f3c677;
+      border-radius: 18px;
+      padding: 22px 20px;
+      text-align: center;
+    }
+    .help-box h2 {
+      color: #8a4b08;
+      margin-bottom: 8px;
+    }
+    .help-box p {
+      font-size: 20px;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .card, header, .help-box { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="tag">FASTMIT 應援助理服務中心</div>
+      <h1>手機看課與打卡 照著做就好</h1>
+      <p>不用怕按錯，跟著下面幾步走，上課、算次數跟看獎勵都很簡單。</p>
+    </header>
+
+    <section class="card">
+      <div class="step-num">第一次用</div>
+      <h2>把名字跟手機連起來</h2>
+      <ol>
+        <li>從 LINE 點開服務畫面。</li>
+        <li>在空格裡填上你的<strong>全名</strong>，再填<strong>手機最後 4 個數字</strong>。</li>
+        <li>按<strong>「確認綁定並查詢」</strong>，以後打開就會認得你。</li>
+      </ol>
+      <div class="tip">小提醒：只要填一次就好，下次不用再重填。</div>
+    </section>
+
+    <section class="card">
+      <div class="step-num">每次上課</div>
+      <h2>按藍色大按鈕進教室，順便算到課</h2>
+      <ol>
+        <li>找到藍色的<strong>「進入 Zoom 教室（自動完成出席打卡）」</strong>。</li>
+        <li>按下去就好，系統會先幫你記一次上課，再帶你進教室。</li>
+        <li>同一天如果跳出來重按，不會重複算兩次，放心進教室。</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <div class="step-num">有去現場或做其他事</div>
+      <h2>自己補寫一筆</h2>
+      <ol>
+        <li>往下滑到<strong>「其他任務 / 手動登記出席」</strong>。</li>
+        <li>選哪一種活動（例如：線下會議、其他任務）。</li>
+        <li>簡單寫幾個字說明做了什麼（例如：台北說明會幫忙）。</li>
+        <li>按<strong>「送出出席登記」</strong>就完成了。</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <div class="step-num">看進度</div>
+      <h2>怎麼看自己上了幾次、有沒有獎勵</h2>
+      <ul>
+        <li><strong>進度條</strong>：看這個月離 8 次還差幾次。</li>
+        <li><strong>三個數字方塊</strong>：分開看線上課、現場會、其他幫忙各有幾次。</li>
+        <li><strong>津貼與禮物</strong>：達標了就會顯示金額或贈品名稱。</li>
+        <li><strong>下面明細表</strong>：可以一筆一筆對照日期跟活動內容。</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <div class="step-num">常見問題</div>
+      <h2>遇到這些狀況怎麼辦？</h2>
+      <div class="faq-q">Q：為什麼按了進教室，數字還是 0？</div>
+      <div class="faq-a">A：先等一下或重開一次畫面；如果還是沒變，截圖傳給負責的夥伴幫你看。</div>
+
+      <div class="faq-q">Q：畫面打不開、一直轉圈圈怎麼辦？</div>
+      <div class="faq-a">A：先關掉 LINE 再重開一次，或換成網路訊號比較好的地方再試。</div>
+
+      <div class="faq-q">Q：手機末四碼開頭是 0 會不會不能對？</div>
+      <div class="faq-a">A：照實輸入 4 個數字就好，有問題請聯絡帶你的助理或老師幫忙改登記。</div>
+    </section>
+
+    <section class="help-box">
+      <h2>還是不會按？</h2>
+      <p>直接把手機畫面截圖傳到群組，或打電話找負責的夥伴問一聲就好，不用硬撐。</p>
+    </section>
+  </div>
+</body>
+</html>
